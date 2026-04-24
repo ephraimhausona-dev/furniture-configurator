@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Consultation — Charming Interiors Namibia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <a href="index.html" class="nav__logo">
+    <span class="nav__logo-name">Charming Interiors</span>
+    <span class="nav__logo-tag">Namibia</span>
+  </a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="index.html" class="nav__link">Home</a></li>
+    <li><a href="configurator.html" class="nav__link">Configurator</a></li>
+    <li><a href="booking.html" class="nav__link active">Consultations</a></li>
+    <li><a href="tracking.html" class="nav__link">Craft-Trace</a></li>
+    <li><a href="booking.html" class="btn btn-primary nav__cta">Book Now</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Free Consultation</p>
+    <div class="divider"></div>
+    <h1>Book a Design Session</h1>
+    <p>Meet one-on-one with our design team — via video call or in our
+      Windhoek showroom. No commitment required.</p>
+  </div>
+</header>
+
+<!-- Confirmation (hidden until form submit) -->
+<div class="confirmation" id="confirmation">
+  <div class="confirmation__icon">✅</div>
+  <p class="eyebrow">Booking Confirmed</p>
+  <h2 style="margin-top:0.5rem;">You're all set!</h2>
+  <p style="margin-top:0.75rem;">
+    A confirmation has been sent to <strong id="confEmail"></strong>.
+    Our team will be in touch 24 hours before your session.
+  </p>
+  <div class="confirmation__ref" id="confRef"></div>
+  <div class="confirmation__details">
+    <div class="summary-row">
+      <span class="summary-row__label">Name</span>
+      <span class="summary-row__value" id="confName"></span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-row__label">Type</span>
+      <span class="summary-row__value" id="confType"></span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-row__label">Date</span>
+      <span class="summary-row__value" id="confDate"></span>
+    </div>
+    <div class="summary-row" style="border-bottom:none;">
+      <span class="summary-row__label">Time</span>
+      <span class="summary-row__value" id="confSlot"></span>
+    </div>
+  </div>
+  <p class="confirmation__note">
+    Need to reschedule? Email us at
+    <a href="mailto:hello@charminginteriors.na" style="color:var(--gold);">hello@charminginteriors.na</a>
+    with your booking reference.
+  </p>
+  <a href="index.html" class="btn btn-outline" style="margin-top:2rem;">← Back to Home</a>
+</div>
+
+<!-- Booking form -->
+<div class="booking-form-wrap">
+  <div class="booking-layout">
+
+    <!-- Main column -->
+    <div class="booking-main">
+
+      <!-- Step 1: Type -->
+      <div class="b-card reveal">
+        <div class="b-card__title">Step 1 — Consultation Type</div>
+        <div class="type-options">
+          <div class="type-option" data-type="video">
+            <div class="type-option__icon">🎥</div>
+            <div class="type-option__name">Video Call</div>
+            <div class="type-option__desc">Zoom or Google Meet — connect from anywhere, share your space via camera.</div>
+          </div>
+          <div class="type-option" data-type="instore">
+            <div class="type-option__icon">🏛️</div>
+            <div class="type-option__name">In-Store Visit</div>
+            <div class="type-option__desc">Visit our Windhoek showroom. Touch materials, see finishes in person.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Calendar -->
+      <div class="b-card reveal" data-delay="1">
+        <div class="b-card__title">Step 2 — Select a Date</div>
+        <div class="cal-nav">
+          <button class="cal-nav__btn" id="calPrev">‹</button>
+          <span class="cal-nav__title" id="calTitle"></span>
+          <button class="cal-nav__btn" id="calNext">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid">
+          <div class="cal-dow">Mon</div>
+          <div class="cal-dow">Tue</div>
+          <div class="cal-dow">Wed</div>
+          <div class="cal-dow">Thu</div>
+          <div class="cal-dow">Fri</div>
+          <div class="cal-dow">Sat</div>
+          <div class="cal-dow">Sun</div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">
+          Available Monday–Friday within the next 60 days.
+        </p>
+      </div>
+
+      <!-- Step 3: Time slot -->
+      <div class="b-card reveal" data-delay="2">
+        <div class="b-card__title">Step 3 — Choose a Time (CAT, UTC+2)</div>
+        <div id="slotsWrap">
+          <p class="slots-placeholder">Please select a date first.</p>
+        </div>
+      </div>
+
+      <!-- Step 4: Your details -->
+      <div class="b-card reveal" data-delay="3">
+        <div class="b-card__title">Step 4 — Your Details</div>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inputName">Full Name *</label>
+              <input id="inputName" type="text" placeholder="Amelia van Wyk" autocomplete="name">
+              <span class="err-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="inputPhone">Phone Number *</label>
+              <input id="inputPhone" type="tel" placeholder="+264 81 000 0000" autocomplete="tel">
+              <span class="err-msg"></span>
+            </div>
+            <div class="form-group full">
+              <label for="inputEmail">Email Address *</label>
+              <input id="inputEmail" type="email" placeholder="amelia@example.com" autocomplete="email">
+              <span class="err-msg"></span>
+            </div>
+            <div class="form-group full">
+              <label for="inputNotes">What are you looking for? (optional)</label>
+              <textarea id="inputNotes" placeholder="E.g. 3-seater sofa in leather, wardrobe for master bedroom…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" style="margin-top:1.5rem;">
+            Confirm Booking →
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /main -->
+
+    <!-- Sidebar -->
+    <div class="booking-sidebar">
+      <div class="b-card reveal">
+        <div class="b-card__title">Booking Summary</div>
+        <div class="summary-row">
+          <span class="summary-row__label">Type</span>
+          <span class="summary-row__value" id="sumType">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-row__label">Date</span>
+          <span class="summary-row__value" id="sumDate">—</span>
+        </div>
+        <div class="summary-row" style="border-bottom:none;">
+          <span class="summary-row__label">Time</span>
+          <span class="summary-row__value" id="sumSlot">—</span>
+        </div>
+      </div>
+
+      <div class="b-card reveal" data-delay="1">
+        <div class="b-card__title">What to Expect</div>
+        <div style="display:flex; flex-direction:column; gap:1rem; margin-top:0.5rem;">
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span style="font-size:1.2rem;">🎨</span>
+            <div>
+              <div style="font-weight:600; color:var(--cream); font-size:0.9rem;">Design Discussion</div>
+              <p style="font-size:0.82rem; margin-top:0.2rem;">Share your vision, dimensions and style preferences.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span style="font-size:1.2rem;">🪵</span>
+            <div>
+              <div style="font-weight:600; color:var(--cream); font-size:0.9rem;">Material Selection</div>
+              <p style="font-size:0.82rem; margin-top:0.2rem;">Browse fabric swatches and wood finishes digitally or in person.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span style="font-size:1.2rem;">💰</span>
+            <div>
+              <div style="font-weight:600; color:var(--cream); font-size:0.9rem;">No-Obligation Quote</div>
+              <p style="font-size:0.82rem; margin-top:0.2rem;">Receive a detailed quote within 24 hours of your session.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-card reveal" data-delay="2" style="border-color:rgba(201,169,110,0.35);">
+        <div class="b-card__title">Questions?</div>
+        <p style="font-size:0.88rem; margin-bottom:1rem;">
+          Our team is available Mon–Fri, 8 am–5 pm CAT.
+        </p>
+        <a href="mailto:hello@charminginteriors.na" class="btn btn-outline" style="width:100%; justify-content:center;">
+          📧 Email Us
+        </a>
+      </div>
+    </div><!-- /sidebar -->
+
+  </div>
+</div><!-- /booking-form-wrap -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="nav__logo">
+          <span class="nav__logo-name">Charming Interiors</span>
+          <span class="nav__logo-tag">Namibia</span>
+        </div>
+        <p>Bespoke furniture handcrafted in Windhoek. Designed for a lifetime, delivered to your door.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="configurator.html">3D Configurator</a></li>
+          <li><a href="booking.html">Consultations</a></li>
+          <li><a href="tracking.html">Craft-Trace</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Windhoek, Namibia</a></li>
+          <li><a href="mailto:hello@charminginteriors.na">hello@charminginteriors.na</a></li>
+          <li><a href="tel:+264611234567">+264 61 123 4567</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Charming Interiors Namibia. All rights reserved.</span>
+      <span>Crafted with care in Windhoek 🇳🇦</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

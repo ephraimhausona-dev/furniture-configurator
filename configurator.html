@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Configurator — Charming Interiors Namibia</title>
+  <meta name="description" content="Configure your bespoke sofa or wardrobe in real-time 3D and place it in your home using Web AR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/configurator.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three":         "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────────────── -->
+<nav class="nav nav--solid" id="nav">
+  <a href="index.html" class="nav__logo">
+    <span class="nav__logo-name">Charming Interiors</span>
+    <span class="nav__logo-tag">Namibia</span>
+  </a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="index.html"        class="nav__link">Home</a></li>
+    <li><a href="configurator.html" class="nav__link active">Configurator</a></li>
+    <li><a href="booking.html"      class="nav__link">Consultations</a></li>
+    <li><a href="tracking.html"     class="nav__link">Craft-Trace</a></li>
+    <li><a href="booking.html" class="btn btn-dark nav__cta">Book a Consultation</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── Configurator ─────────────────────────────────────────────── -->
+<div class="cfg-page">
+
+  <!-- Control panel -->
+  <aside class="cfg-panel">
+
+    <div class="cfg-panel__head">
+      <p class="eyebrow">3D Configurator</p>
+      <h2>Customise Your Piece</h2>
+
+      <div class="furn-switch">
+        <button class="furn-tab active" data-furn="sofa">🛋️ Sofa</button>
+        <button class="furn-tab"       data-furn="wardrobe">🪞 Wardrobe</button>
+      </div>
+    </div>
+
+    <!-- ── SOFA CONTROLS ──────────────────────────────────────── -->
+    <div id="sofaControls">
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Upholstery Colour</div>
+        <div class="swatch-row">
+          <div class="swatch active" data-uph="0" data-name="Midnight Navy"
+               style="background:#2e3b5e;"></div>
+          <div class="swatch" data-uph="1" data-name="Cognac Leather"
+               style="background:#7a3318;"></div>
+          <div class="swatch" data-uph="2" data-name="Stone Linen"
+               style="background:#8c8070;"></div>
+          <div class="swatch" data-uph="3" data-name="Sage Velvet"
+               style="background:#4a6741;"></div>
+          <div class="swatch" data-uph="4" data-name="Ivory Boucle"
+               style="background:#d4c5b0; border: 1px solid #c0b5a0;"></div>
+          <div class="swatch" data-uph="5" data-name="Espresso Leather"
+               style="background:#2e2018;"></div>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Material Finish</div>
+        <div class="pill-row">
+          <button class="mat-pill active" data-mat="velvet">Velvet</button>
+          <button class="mat-pill"        data-mat="leather">Leather</button>
+          <button class="mat-pill"        data-mat="linen">Linen</button>
+          <button class="mat-pill"        data-mat="boucle">Boucle</button>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Dimensions</div>
+        <div class="dim-grid">
+          <div class="dim-cell">
+            <div class="dim-cell__val">240 cm</div>
+            <div class="dim-cell__label">Width</div>
+          </div>
+          <div class="dim-cell">
+            <div class="dim-cell__val">95 cm</div>
+            <div class="dim-cell__label">Depth</div>
+          </div>
+          <div class="dim-cell">
+            <div class="dim-cell__val">88 cm</div>
+            <div class="dim-cell__label">Height</div>
+          </div>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; line-height:1.5;">
+          Custom sizes available. Discuss during your consultation.
+        </p>
+      </div>
+
+    </div><!-- /sofaControls -->
+
+    <!-- ── WARDROBE CONTROLS ──────────────────────────────────── -->
+    <div id="wardrobeControls" style="display:none;">
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Wood Finish</div>
+        <div class="swatch-row">
+          <div class="swatch active" data-wood="0" data-name="Oak Natural"
+               style="background:#c8a97e;"></div>
+          <div class="swatch" data-wood="1" data-name="Dark Walnut"
+               style="background:#3d2010;"></div>
+          <div class="swatch" data-wood="2" data-name="White Gloss"
+               style="background:#f2f0ee; border:1px solid #d8d5d0;"></div>
+          <div class="swatch" data-wood="3" data-name="Charcoal Matt"
+               style="background:#2a2a2a;"></div>
+          <div class="swatch" data-wood="4" data-name="Teak Warm"
+               style="background:#7a5c3a;"></div>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Hardware Finish</div>
+        <div class="pill-row">
+          <button class="mat-pill active" data-hdl="brass">Brass</button>
+          <button class="mat-pill"        data-hdl="chrome">Chrome</button>
+          <button class="mat-pill"        data-hdl="matte">Matte Black</button>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-section__title">Dimensions</div>
+        <div class="dim-grid">
+          <div class="dim-cell">
+            <div class="dim-cell__val">180 cm</div>
+            <div class="dim-cell__label">Width</div>
+          </div>
+          <div class="dim-cell">
+            <div class="dim-cell__val">60 cm</div>
+            <div class="dim-cell__label">Depth</div>
+          </div>
+          <div class="dim-cell">
+            <div class="dim-cell__val">220 cm</div>
+            <div class="dim-cell__label">Height</div>
+          </div>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; line-height:1.5;">
+          Custom sizes available. Discuss during your consultation.
+        </p>
+      </div>
+
+    </div><!-- /wardrobeControls -->
+
+    <div class="cfg-panel__foot">
+      <button class="btn btn-dark" id="quoteBtn">Request a Quote →</button>
+      <a href="booking.html" class="btn btn-outline">Book a Consultation</a>
+      <p class="foot-note">Free quote · No commitment · 24 hr response</p>
+    </div>
+
+  </aside><!-- /cfg-panel -->
+
+  <!-- 3D Canvas -->
+  <div class="cfg-canvas-wrap">
+    <div class="cfg-loading" id="cfgLoading">
+      <div class="cfg-loading__spinner"></div>
+      <p>Loading 3D scene…</p>
+    </div>
+    <canvas id="threeCanvas"></canvas>
+    <div class="canvas-badge" id="canvasBadge">Luxury 3-Seater Sofa</div>
+    <div class="canvas-hint" id="canvasHint">
+      🖱 Drag to rotate · Scroll to zoom · Pinch on mobile
+    </div>
+    <div class="ar-area" id="arArea">
+      <p class="ar-note">View in your room with Web AR</p>
+    </div>
+  </div>
+
+</div><!-- /cfg-page -->
+
+<script src="js/main.js"></script>
+<script type="module" src="js/configurator.js"></script>
+</body>
+</html>

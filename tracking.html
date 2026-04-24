@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft-Trace — Charming Interiors Namibia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/tracking.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <a href="index.html" class="nav__logo">
+    <span class="nav__logo-name">Charming Interiors</span>
+    <span class="nav__logo-tag">Namibia</span>
+  </a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="index.html" class="nav__link">Home</a></li>
+    <li><a href="configurator.html" class="nav__link">Configurator</a></li>
+    <li><a href="booking.html" class="nav__link">Consultations</a></li>
+    <li><a href="tracking.html" class="nav__link active">Craft-Trace</a></li>
+    <li><a href="booking.html" class="btn btn-primary nav__cta">Book Now</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Live Order Tracking</p>
+    <div class="divider"></div>
+    <h1>Craft-Trace Portal</h1>
+    <p>Follow your bespoke piece from raw materials to delivery —
+      every stage, every craftsperson, in real time.</p>
+  </div>
+</header>
+
+<section class="lookup-section">
+  <div class="container">
+    <div class="lookup-box">
+      <input
+        id="orderInput"
+        type="text"
+        placeholder="Enter order reference  e.g. CIN-2024-001"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button id="trackBtn" class="btn btn-primary">Track Order</button>
+    </div>
+    <p class="lookup-hint">
+      Demo orders: <code>CIN-2024-001</code> &nbsp;·&nbsp; <code>CIN-2024-002</code> &nbsp;·&nbsp; <code>CIN-2024-003</code>
+    </p>
+  </div>
+</section>
+
+<section class="tracking-result">
+  <div class="container" id="trackingResult">
+    <div class="tracking-empty">
+      <div class="tracking-empty__icon">📦</div>
+      <p>Enter your order reference above to see your Craft-Trace dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="nav__logo">
+          <span class="nav__logo-name">Charming Interiors</span>
+          <span class="nav__logo-tag">Namibia</span>
+        </div>
+        <p>Bespoke furniture handcrafted in Windhoek. Designed for a lifetime, delivered to your door.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="configurator.html">3D Configurator</a></li>
+          <li><a href="booking.html">Consultations</a></li>
+          <li><a href="tracking.html">Craft-Trace</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Windhoek, Namibia</a></li>
+          <li><a href="mailto:hello@charminginteriors.na">hello@charminginteriors.na</a></li>
+          <li><a href="tel:+264611234567">+264 61 123 4567</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Charming Interiors Namibia. All rights reserved.</span>
+      <span>Crafted with care in Windhoek 🇳🇦</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/tracking.js"></script>
+</body>
+</html>

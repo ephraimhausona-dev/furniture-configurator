@@ -184,8 +184,17 @@
 /* ── Canvas area ──────────────────────────────────────────────── */
 .cfg-canvas-wrap {
   position: relative;
-  background: #f5f3ef;
+  background: #f3f1ed;
   overflow: hidden;
+}
+/* Subtle vignette — makes the render look more editorial */
+.cfg-canvas-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 55% 45%, transparent 38%, rgba(238,235,230,0.45) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 #threeCanvas {
   display: block;

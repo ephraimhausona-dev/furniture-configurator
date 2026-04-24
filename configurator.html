@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D Configurator — Charming Interiors Namibia</title>
-  <meta name="description" content="Configure your bespoke sofa or wardrobe in real-time 3D and place it in your home using Web AR.">
+  <meta name="description" content="Configure your bespoke sofa or wardrobe in real-time 3D. Choose fabrics, finishes and dimensions, then place it in your room using Web AR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 </head>
 <body>
 
-<!-- ── Nav ──────────────────────────────────────────────────────── -->
+<!-- ── Navigation ────────────────────────────────────────────────── -->
 <nav class="nav nav--solid" id="nav">
   <a href="index.html" class="nav__logo">
     <span class="nav__logo-name">Charming Interiors</span>
@@ -33,46 +33,56 @@
     <li><a href="configurator.html" class="nav__link active">Configurator</a></li>
     <li><a href="booking.html"      class="nav__link">Consultations</a></li>
     <li><a href="tracking.html"     class="nav__link">Craft-Trace</a></li>
-    <li><a href="booking.html" class="btn btn-dark nav__cta">Book a Consultation</a></li>
+    <li>
+      <a href="booking.html" class="btn btn-dark nav__cta"
+         style="padding:0.6rem 1.4rem; font-size:0.82rem;">
+        Book a Consultation
+      </a>
+    </li>
   </ul>
-  <button class="nav__toggle" id="navToggle" aria-label="Menu">
+  <button class="nav__toggle" id="navToggle" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- ── Configurator ─────────────────────────────────────────────── -->
+<!-- ── Configurator ──────────────────────────────────────────────── -->
 <div class="cfg-page">
 
-  <!-- Control panel -->
+  <!-- ── Control Panel ───────────────────────────────────────────── -->
   <aside class="cfg-panel">
 
     <div class="cfg-panel__head">
       <p class="eyebrow">3D Configurator</p>
       <h2>Customise Your Piece</h2>
-
       <div class="furn-switch">
-        <button class="furn-tab active" data-furn="sofa">🛋️ Sofa</button>
-        <button class="furn-tab"       data-furn="wardrobe">🪞 Wardrobe</button>
+        <button class="furn-tab active" data-furn="sofa">Sofa</button>
+        <button class="furn-tab"        data-furn="wardrobe">Wardrobe</button>
       </div>
     </div>
 
-    <!-- ── SOFA CONTROLS ──────────────────────────────────────── -->
+    <!-- ── SOFA CONTROLS ─────────────────────────────────────────── -->
     <div id="sofaControls">
 
       <div class="cfg-section">
         <div class="cfg-section__title">Upholstery Colour</div>
         <div class="swatch-row">
-          <div class="swatch active" data-uph="0" data-name="Midnight Navy"
-               style="background:#2e3b5e;"></div>
-          <div class="swatch" data-uph="1" data-name="Cognac Leather"
+          <div class="swatch active"
+               data-uph="0" data-name="Midnight Navy"
+               style="background:#2e3a5a;"></div>
+          <div class="swatch"
+               data-uph="1" data-name="Cognac Leather"
                style="background:#7a3318;"></div>
-          <div class="swatch" data-uph="2" data-name="Stone Linen"
+          <div class="swatch"
+               data-uph="2" data-name="Stone Linen"
                style="background:#8c8070;"></div>
-          <div class="swatch" data-uph="3" data-name="Sage Velvet"
+          <div class="swatch"
+               data-uph="3" data-name="Sage Velvet"
                style="background:#4a6741;"></div>
-          <div class="swatch" data-uph="4" data-name="Ivory Boucle"
-               style="background:#d4c5b0; border: 1px solid #c0b5a0;"></div>
-          <div class="swatch" data-uph="5" data-name="Espresso Leather"
+          <div class="swatch"
+               data-uph="4" data-name="Ivory Boucle"
+               style="background:#d4c5b0; border:1px solid #c0b5a0;"></div>
+          <div class="swatch"
+               data-uph="5" data-name="Espresso Leather"
                style="background:#2e2018;"></div>
         </div>
       </div>
@@ -95,36 +105,41 @@
             <div class="dim-cell__label">Width</div>
           </div>
           <div class="dim-cell">
-            <div class="dim-cell__val">95 cm</div>
+            <div class="dim-cell__val">97 cm</div>
             <div class="dim-cell__label">Depth</div>
           </div>
           <div class="dim-cell">
-            <div class="dim-cell__val">88 cm</div>
+            <div class="dim-cell__val">86 cm</div>
             <div class="dim-cell__label">Height</div>
           </div>
         </div>
-        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; line-height:1.5;">
-          Custom sizes available. Discuss during your consultation.
+        <p style="font-size:0.74rem; color:var(--text-muted); margin-top:0.8rem; line-height:1.6;">
+          Custom dimensions available. Discuss in your consultation.
         </p>
       </div>
 
     </div><!-- /sofaControls -->
 
-    <!-- ── WARDROBE CONTROLS ──────────────────────────────────── -->
+    <!-- ── WARDROBE CONTROLS ─────────────────────────────────────── -->
     <div id="wardrobeControls" style="display:none;">
 
       <div class="cfg-section">
         <div class="cfg-section__title">Wood Finish</div>
         <div class="swatch-row">
-          <div class="swatch active" data-wood="0" data-name="Oak Natural"
+          <div class="swatch active"
+               data-wood="0" data-name="Oak Natural"
                style="background:#c8a97e;"></div>
-          <div class="swatch" data-wood="1" data-name="Dark Walnut"
+          <div class="swatch"
+               data-wood="1" data-name="Dark Walnut"
                style="background:#3d2010;"></div>
-          <div class="swatch" data-wood="2" data-name="White Gloss"
+          <div class="swatch"
+               data-wood="2" data-name="White Gloss"
                style="background:#f2f0ee; border:1px solid #d8d5d0;"></div>
-          <div class="swatch" data-wood="3" data-name="Charcoal Matt"
+          <div class="swatch"
+               data-wood="3" data-name="Charcoal Matt"
                style="background:#2a2a2a;"></div>
-          <div class="swatch" data-wood="4" data-name="Teak Warm"
+          <div class="swatch"
+               data-wood="4" data-name="Teak Warm"
                style="background:#7a5c3a;"></div>
         </div>
       </div>
@@ -154,35 +169,45 @@
             <div class="dim-cell__label">Height</div>
           </div>
         </div>
-        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; line-height:1.5;">
-          Custom sizes available. Discuss during your consultation.
+        <p style="font-size:0.74rem; color:var(--text-muted); margin-top:0.8rem; line-height:1.6;">
+          Custom dimensions available. Discuss in your consultation.
         </p>
       </div>
 
     </div><!-- /wardrobeControls -->
 
     <div class="cfg-panel__foot">
-      <button class="btn btn-dark" id="quoteBtn">Request a Quote →</button>
+      <button class="btn btn-dark" id="quoteBtn">Request a Quote</button>
       <a href="booking.html" class="btn btn-outline">Book a Consultation</a>
-      <p class="foot-note">Free quote · No commitment · 24 hr response</p>
+      <p class="foot-note">Free quote &middot; No commitment &middot; 24 hr response</p>
     </div>
 
-  </aside><!-- /cfg-panel -->
+  </aside>
 
-  <!-- 3D Canvas -->
+  <!-- ── 3D Canvas ────────────────────────────────────────────────── -->
   <div class="cfg-canvas-wrap">
+
+    <!-- Loading spinner -->
     <div class="cfg-loading" id="cfgLoading">
       <div class="cfg-loading__spinner"></div>
-      <p>Loading 3D scene…</p>
+      <p>Preparing 3D scene</p>
     </div>
+
     <canvas id="threeCanvas"></canvas>
-    <div class="canvas-badge" id="canvasBadge">Luxury 3-Seater Sofa</div>
+
+    <!-- Furniture label -->
+    <div class="canvas-badge" id="canvasBadge">3-Seater Sofa</div>
+
+    <!-- Interaction hint -->
     <div class="canvas-hint" id="canvasHint">
-      🖱 Drag to rotate · Scroll to zoom · Pinch on mobile
+      Drag to rotate &nbsp;&middot;&nbsp; Scroll to zoom &nbsp;&middot;&nbsp; Pinch on mobile
     </div>
+
+    <!-- AR -->
     <div class="ar-area" id="arArea">
-      <p class="ar-note">View in your room with Web AR</p>
+      <p class="ar-note">Place furniture in your room using Web AR</p>
     </div>
+
   </div>
 
 </div><!-- /cfg-page -->

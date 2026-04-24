@@ -3,184 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Charming Interiors Namibia — Phygital Furniture Experience</title>
-  <meta name="description" content="Configure bespoke furniture in 3D, see it in your space with AR, and track every stage of its handcrafted journey. Windhoek, Namibia.">
+  <title>Charming Interiors Namibia</title>
+  <meta name="description" content="Bespoke furniture, crafted by hand in Windhoek. Configure in 3D, visualise in AR, track every stage of the making.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <style>
-    /* ── Index-only styles ─────────────────────────────────────── */
+    /* ── Hero adjustments ──────────────────────────────────────── */
+    body, html { height: 100%; }
 
-    /* Feature grid */
-    .features {
-      padding: clamp(4rem,10vw,7rem) clamp(1.5rem,6vw,5rem);
-      max-width: 1280px;
-      margin: 0 auto;
+    .hero__overlay {
+      background: linear-gradient(
+        100deg,
+        rgba(255,255,255,0.88) 0%,
+        rgba(255,255,255,0.68) 40%,
+        rgba(255,255,255,0.08) 100%
+      );
     }
-    .features__grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
+
+    .hero__content {
+      padding: 130px clamp(2.5rem, 9vw, 9rem) 100px;
+      max-width: 600px;
     }
-    .feat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem 2rem;
-      transition: box-shadow var(--t), transform var(--t);
+
+    .hero__content h1 {
+      font-size: clamp(3rem, 6.5vw, 5.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin: 0.8rem 0 1.3rem;
+    }
+
+    .hero__content h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero__content p {
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 380px;
+      color: var(--text-2);
+      margin-bottom: 2.8rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 0.875rem;
+      flex-wrap: wrap;
+    }
+
+    /* Nav transparent over video */
+    .nav--light { background: transparent; }
+    .nav--light .nav__logo-name { color: var(--text); }
+    .nav--light .nav__link      { color: var(--text-2); }
+    .nav--light .nav__link:hover,
+    .nav--light .nav__link.active { color: var(--text); }
+
+    /* Scroll indicator — vertical line + label */
+    .hero__scroll {
+      position: absolute;
+      bottom: 0;
+      left: clamp(2.5rem, 9vw, 9rem);
+      z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-    }
-    .feat:hover {
-      box-shadow: var(--shadow);
-      transform: translateY(-4px);
-    }
-    .feat__icon {
-      font-size: 1.8rem;
-      width: 52px; height: 52px;
-      border-radius: 12px;
-      background: var(--surface2);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .feat h3 { font-size: 1.1rem; color: var(--text); }
-    .feat p  { flex: 1; font-size: 0.9rem; }
-    .feat__link {
-      display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--gold);
-      transition: gap var(--t);
+      gap: 0;
     }
-    .feat__link:hover { gap: 0.6rem; }
-
-    /* Brand strip */
-    .brand-strip {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2.5rem clamp(1.5rem,6vw,5rem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(2rem,6vw,5rem);
-      flex-wrap: wrap;
-      background: var(--surface);
-    }
-    .brand-strip__item {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
+    .hero__scroll-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--text-muted);
-      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.6rem;
     }
-    .brand-strip__item::before {
-      content: '';
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--gold);
+    .hero__scroll-track {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+      animation: trackPulse 2.4s ease-in-out infinite;
     }
-
-    /* CTA band */
-    .cta-band {
-      padding: clamp(4rem,9vw,7rem) clamp(1.5rem,6vw,5rem);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-    .cta-band__text h2 { margin-top: 0.6rem; }
-    .cta-band__text p  { margin-top: 1rem; font-size: 1rem; max-width: 400px; }
-    .cta-band__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
-    .cta-band__visual {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      aspect-ratio: 4/3;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-h);
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    @keyframes trackPulse {
+      0%, 100% { opacity: 0.35; }
+      55%       { opacity: 1; }
     }
 
-    /* Process */
-    .process {
-      padding: clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .process__inner { max-width: 1280px; margin: 0 auto; }
-    .process__steps {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-    .ps {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      position: relative;
-    }
-    .ps::after {
-      content: '→';
+    /* Bottom-right provenance tag */
+    .hero__provenance {
       position: absolute;
-      right: -1.3rem; top: 0;
+      bottom: 2.5rem;
+      right: clamp(2rem, 5vw, 4rem);
+      z-index: 2;
+      text-align: right;
+    }
+    .hero__provenance span {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      font-size: 1.1rem;
-      opacity: 0.4;
+      line-height: 1.8;
     }
-    .ps:last-child::after { display: none; }
-    .ps__num {
-      font-family: var(--font-h);
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--border);
-      line-height: 1;
-    }
-    .ps h4 { font-size: 1rem; color: var(--text); font-family: var(--font-h); }
-    .ps p  { font-size: 0.85rem; }
 
-    /* Stats */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* Buttons: dark filled + ghost outline */
+    .btn-dark {
+      background: var(--text);
+      color: #fff;
+      border: none;
     }
-    .stat {
-      padding: 2.5rem;
-      border-right: 1px solid var(--border);
-      text-align: center;
+    .btn-dark:hover {
+      background: #2d2b28;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.14);
     }
-    .stat:last-child { border-right: none; }
-    .stat__val {
-      font-family: var(--font-h);
-      font-size: 2.4rem;
-      font-weight: 700;
+    .btn-ghost {
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--text);
-      line-height: 1;
+      border: 1.5px solid rgba(26,25,24,0.2);
     }
-    .stat__label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.80);
+      border-color: rgba(26,25,24,0.4);
+      transform: translateY(-2px);
+    }
 
-    @media (max-width: 900px) {
-      .features__grid { grid-template-columns: 1fr 1fr; }
-      .process__steps { grid-template-columns: 1fr 1fr; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
-      .stat { border-bottom: 1px solid var(--border); }
-      .cta-band { grid-template-columns: 1fr; gap: 2rem; }
-      .cta-band__visual { display: none; }
-    }
+    /* Mobile */
     @media (max-width: 600px) {
-      .features__grid { grid-template-columns: 1fr; }
-      .process__steps { grid-template-columns: 1fr 1fr; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
+      .hero__content { padding: 110px 1.5rem 80px; }
+      .hero__scroll { left: 1.5rem; }
+      .hero__provenance { display: none; }
     }
   </style>
 </head>
@@ -188,201 +144,64 @@
 
 <!-- ── Navigation ─────────────────────────────────────────────── -->
 <nav class="nav nav--light" id="nav">
-  <a href="index.html" class="nav__logo">
+  <a href="index.html" class="nav__logo" aria-label="Charming Interiors Namibia">
     <span class="nav__logo-name">Charming Interiors</span>
     <span class="nav__logo-tag">Namibia</span>
   </a>
+
   <ul class="nav__links" id="navLinks">
     <li><a href="index.html"        class="nav__link active">Home</a></li>
     <li><a href="configurator.html" class="nav__link">Configurator</a></li>
     <li><a href="booking.html"      class="nav__link">Consultations</a></li>
     <li><a href="tracking.html"     class="nav__link">Craft-Trace</a></li>
-    <li><a href="booking.html" class="btn btn-dark nav__cta">Book a Consultation</a></li>
+    <li>
+      <a href="booking.html" class="btn btn-dark nav__cta" style="padding:0.6rem 1.4rem; font-size:0.82rem;">
+        Book a Consultation
+      </a>
+    </li>
   </ul>
-  <button class="nav__toggle" id="navToggle" aria-label="Menu">
+
+  <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <!-- ── Hero ───────────────────────────────────────────────────── -->
-<section class="hero">
-  <video class="hero__video" src="3d%20furniture.mp4" autoplay muted loop playsinline></video>
-  <div class="hero__overlay"></div>
+<section class="hero" aria-label="Hero">
+  <video
+    class="hero__video"
+    src="3d%20furniture.mp4"
+    autoplay muted loop playsinline
+    aria-hidden="true"
+  ></video>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
   <div class="hero__content">
-    <p class="eyebrow reveal">Windhoek, Namibia — Est. 2006</p>
-    <div class="divider"></div>
-    <h1 class="reveal" data-delay="1">Where<br><em>craft meets</em><br>digital.</h1>
+    <p class="eyebrow reveal">Windhoek, Namibia &mdash; Est. 2006</p>
+    <div class="divider" style="margin:0.9rem 0;"></div>
+    <h1 class="reveal" data-delay="1">
+      Where<br><em>craft meets</em><br>digital.
+    </h1>
     <p class="reveal" data-delay="2">
-      Design your furniture in 3D. See it in your home with AR.
-      Watch it be made by hand and track every stage to your door.
+      Design bespoke furniture in 3D, see it in your space with AR,
+      and follow every stage of its making — from raw timber to your door.
     </p>
     <div class="hero__actions reveal" data-delay="3">
-      <a href="configurator.html" class="btn btn-dark">Open Configurator</a>
-      <a href="booking.html"      class="btn btn-outline">Free Consultation</a>
+      <a href="configurator.html" class="btn btn-dark">Explore Configurator</a>
+      <a href="booking.html"      class="btn btn-ghost">Book a Consultation</a>
     </div>
   </div>
-  <div class="hero__scroll">
-    <span>Scroll</span>
-    <div class="hero__scroll-line"></div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-label">Scroll</span>
+    <div class="hero__scroll-track"></div>
+  </div>
+
+  <div class="hero__provenance" aria-hidden="true">
+    <span>Handcrafted in Windhoek</span>
+    <span>Since 2006</span>
   </div>
 </section>
-
-<!-- ── Brand strip ─────────────────────────────────────────────── -->
-<div class="brand-strip">
-  <span class="brand-strip__item">Locally Sourced Materials</span>
-  <span class="brand-strip__item">Custom Made to Order</span>
-  <span class="brand-strip__item">Heirloom Quality</span>
-  <span class="brand-strip__item">3D &amp; AR Experience</span>
-  <span class="brand-strip__item">Namibian Craftspeople</span>
-</div>
-
-<!-- ── Stats ───────────────────────────────────────────────────── -->
-<div class="stats-row">
-  <div class="stat reveal">
-    <div class="stat__val">18+</div>
-    <div class="stat__label">Years of craft</div>
-  </div>
-  <div class="stat reveal" data-delay="1">
-    <div class="stat__val">600+</div>
-    <div class="stat__label">Pieces delivered</div>
-  </div>
-  <div class="stat reveal" data-delay="2">
-    <div class="stat__val">100%</div>
-    <div class="stat__label">Custom orders</div>
-  </div>
-  <div class="stat reveal" data-delay="3">
-    <div class="stat__val">5 ★</div>
-    <div class="stat__label">Client rating</div>
-  </div>
-</div>
-
-<!-- ── Features ────────────────────────────────────────────────── -->
-<div class="features">
-  <div class="section__header reveal">
-    <p class="eyebrow">Phygital Experience</p>
-    <div class="divider"></div>
-    <h2>Everything you need,<br>all in one place.</h2>
-  </div>
-  <div class="features__grid">
-    <div class="feat reveal" data-delay="1">
-      <div class="feat__icon">🛋️</div>
-      <h3>3D Configurator &amp; AR</h3>
-      <p>Customise your sofa or wardrobe in real-time — choose fabrics, finishes,
-        dimensions. Then place it in your space using Web AR.</p>
-      <a href="configurator.html" class="feat__link">Try it now →</a>
-    </div>
-    <div class="feat reveal" data-delay="2">
-      <div class="feat__icon">📅</div>
-      <h3>Virtual Consultation</h3>
-      <p>Book a one-on-one with our design team — online via video call or at
-        our Windhoek showroom. Free, no commitment.</p>
-      <a href="booking.html" class="feat__link">Book a session →</a>
-    </div>
-    <div class="feat reveal" data-delay="3">
-      <div class="feat__icon">📦</div>
-      <h3>Craft-Trace Portal</h3>
-      <p>Follow your piece from raw materials to delivery. See who is crafting
-        it, the current stage and an estimated completion date.</p>
-      <a href="tracking.html" class="feat__link">Track an order →</a>
-    </div>
-  </div>
-</div>
-
-<!-- ── Process ──────────────────────────────────────────────────── -->
-<section class="process">
-  <div class="process__inner">
-    <div class="reveal">
-      <p class="eyebrow">How it works</p>
-      <div class="divider"></div>
-      <h2>From vision to heirloom<br>in four steps.</h2>
-    </div>
-    <div class="process__steps">
-      <div class="ps reveal" data-delay="1">
-        <div class="ps__num">01</div>
-        <h4>Configure &amp; Visualise</h4>
-        <p>Build your piece in 3D and place it in your room with AR.</p>
-      </div>
-      <div class="ps reveal" data-delay="2">
-        <div class="ps__num">02</div>
-        <h4>Consult &amp; Refine</h4>
-        <p>Perfect every detail with a designer — via video or in person.</p>
-      </div>
-      <div class="ps reveal" data-delay="3">
-        <div class="ps__num">03</div>
-        <h4>Crafted by Hand</h4>
-        <p>A named Namibian artisan builds your piece in our Windhoek workshop.</p>
-      </div>
-      <div class="ps reveal" data-delay="4">
-        <div class="ps__num">04</div>
-        <h4>Track &amp; Receive</h4>
-        <p>Follow every stage in real time until it arrives at your door.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CTA ──────────────────────────────────────────────────────── -->
-<div class="cta-band">
-  <div class="cta-band__text reveal">
-    <p class="eyebrow">Ready to begin?</p>
-    <div class="divider"></div>
-    <h2>Your perfect piece starts here.</h2>
-    <p>Free consultations. No commitment required. Our team is available
-      Monday–Friday, 8 am–5 pm CAT.</p>
-    <div class="cta-band__actions">
-      <a href="configurator.html" class="btn btn-dark">Open Configurator</a>
-      <a href="booking.html"      class="btn btn-outline">Book Free Consultation</a>
-    </div>
-  </div>
-  <div class="cta-band__visual reveal" data-delay="2">
-    <span>Showroom Preview</span>
-  </div>
-</div>
-
-<!-- ── Footer ───────────────────────────────────────────────────── -->
-<footer class="footer">
-  <div class="footer__grid">
-    <div class="footer__brand">
-      <div class="nav__logo">
-        <span class="nav__logo-name">Charming Interiors</span>
-        <span class="nav__logo-tag">Namibia</span>
-      </div>
-      <p>Bespoke furniture handcrafted in Windhoek.
-        Designed for a lifetime, delivered to your door.</p>
-    </div>
-    <div class="footer__col">
-      <h4>Experience</h4>
-      <ul>
-        <li><a href="configurator.html">3D Configurator</a></li>
-        <li><a href="configurator.html">Web AR</a></li>
-        <li><a href="booking.html">Consultations</a></li>
-        <li><a href="tracking.html">Craft-Trace</a></li>
-      </ul>
-    </div>
-    <div class="footer__col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">Our Story</a></li>
-        <li><a href="#">Artisans</a></li>
-        <li><a href="#">Showroom</a></li>
-        <li><a href="#">Careers</a></li>
-      </ul>
-    </div>
-    <div class="footer__col">
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="#">Windhoek, Namibia</a></li>
-        <li><a href="mailto:hello@charminginteriors.na">hello@charminginteriors.na</a></li>
-        <li><a href="tel:+264611234567">+264 61 123 4567</a></li>
-        <li><a href="#">Instagram</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer__bottom">
-    <span>© 2025 Charming Interiors Namibia. All rights reserved.</span>
-    <span>Handcrafted in Windhoek 🇳🇦</span>
-  </div>
-</footer>
 
 <script src="js/main.js"></script>
 </body>
